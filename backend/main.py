@@ -1,12 +1,14 @@
 import uuid
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import database
 import action_log
+import auth
 
 database.init_db()
 
@@ -32,6 +34,66 @@ class OrderCreate(BaseModel):
     phone: str = Field(pattern=r"^7 \d{3} \d{3} \d{4}$")
     address: str = Field(min_length=5, max_length=300)
     items: list[OrderItem] = Field(min_length=1, max_length=50)
+
+
+class LoginData(BaseModel):
+    username: str
+    password: str
+
+
+@app.middleware("http")
+async def protect_admin_routes(request: Request, call_next):
+    path = request.url.path
+    is_admin_page = path == "/admin" or path.startswith("/admin/")
+    is_admin_api = path == "/api/admin" or path.startswith("/api/admin/")
+
+    if not is_admin_page and not is_admin_api:
+        return await call_next(request)
+
+    if path == "/admin/login.html" or path == "/api/admin/login" or path == "/api/admin/logout":
+        return await call_next(request)
+
+    session = request.cookies.get(auth.SESSION_COOKIE)
+    if auth.valid_session_cookie(session):
+        return await call_next(request)
+
+    if is_admin_api:
+        return JSONResponse(
+            status_code=401,
+            content={"detail": "Требуется вход в панель администратора"},
+        )
+
+    return RedirectResponse(url="/admin/login.html", status_code=302)
+
+
+@app.post("/api/admin/login")
+def login(data: LoginData):
+    if (
+        data.username.strip() != auth.get_username()
+        or not auth.verify_password(data.password, auth.get_password_hash())
+    ):
+        raise HTTPException(status_code=401, detail="Неверный пароль")
+
+    action_log.log_action(
+        f'Вход в панель администратора (логин: "{auth.get_username()}")',
+        "admin",
+    )
+    response = JSONResponse(content={"success": True})
+    response.set_cookie(
+        key=auth.SESSION_COOKIE,
+        value=auth.create_session_cookie().decode("ascii"),
+        httponly=True,
+        samesite="strict",
+        max_age=auth.SESSION_TTL_SECONDS,
+    )
+    return response
+
+
+@app.post("/api/admin/logout")
+def logout():
+    response = JSONResponse(content={"success": True})
+    response.delete_cookie(auth.SESSION_COOKIE)
+    return response
 
 @app.get("/api/products")
 def get_products():

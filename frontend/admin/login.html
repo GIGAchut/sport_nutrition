@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKSENOV | Вход для администратора</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/admin.css">
+</head>
+<body>
+    <main class="login-page">
+        <form id="login-form" class="admin-form login-form">
+            <h2 class="section-title">ВХОД В АДМИН-ПАНЕЛЬ</h2>
+            <label for="admin-username">Логин</label>
+            <input id="admin-username" name="username" type="text" required maxlength="60" autocomplete="username">
+            <label for="admin-password">Пароль</label>
+            <input id="admin-password" name="password" type="password" required autocomplete="current-password">
+            <p id="login-message" class="admin-error"></p>
+            <button id="login-button" type="submit" class="admin-button">Войти</button>
+        </form>
+    </main>
+    <script type="module" src="/js/admin-login.js"></script>
+</body>
+</html>
