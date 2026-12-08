@@ -208,3 +208,23 @@
 .admin-info {
     color: var(--chrome-mid);
 }
+
+.actions-table {
+    min-width: 700px;
+}
+
+.col-action-date {
+    width: 150px;
+}
+
+.col-action-time {
+    width: 130px;
+}
+
+.col-action {
+    width: auto;
+}
+
+.col-actor {
+    width: 180px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKSENOV | Журнал действий</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/admin.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">AKSENOV ADMIN</div>
+        <nav class="nav">
+            <a href="/admin/" class="nav-link">Каталог</a>
+            <a href="/admin/orders.html" class="nav-link">Заказы</a>
+            <a href="/admin/actions.html" class="nav-link">Журнал действий</a>
+            <a href="/index.html" class="nav-link">На сайт</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h2 class="section-title">ЖУРНАЛ ДЕЙСТВИЙ</h2>
+
+        <p id="actions-empty" class="admin-info" hidden>Действий пока нет.</p>
+
+        <div id="actions-table" class="table-wrap" hidden>
+            <table class="admin-table actions-table">
+                <thead>
+                    <tr>
+                        <th class="col-action-date">Дата</th>
+                        <th class="col-action-time">Время</th>
+                        <th class="col-action">Действие</th>
+                        <th class="col-actor">Кто сделал</th>
+                    </tr>
+                </thead>
+                <tbody id="actions-body"></tbody>
+            </table>
+        </div>
+
+        <p id="actions-message" class="admin-error"></p>
+    </main>
+
+    <footer class="footer">
+        <p>2026 AKSENOV. Все права защищены.</p>
+    </footer>
+
+    <script type="module" src="/js/actions.js"></script>
+</body>
+</html>
