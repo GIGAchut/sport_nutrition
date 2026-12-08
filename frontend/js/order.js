@@ -119,11 +119,11 @@ function initQuantityButtons() {
     })
 }
 
-function showSuccess(customerName, total) {
+function showSuccess(customerName, orderId, total) {
     document.getElementById('order-body').hidden = true
     document.getElementById('order-empty').hidden = true
     document.getElementById('order-success-text').textContent =
-        'Спасибо, ' + customerName + '! Заказ на сумму ' + total + ' ₽ сформирован.'
+        'Спасибо, ' + customerName + '! Заказ №' + orderId + ' на сумму ' + total + ' ₽ оформлен.'
     document.getElementById('order-success').hidden = false
 }
 
@@ -165,9 +165,15 @@ function formatCardNumber(value) {
 function formatExpiry(value) {
     const digits = value.replace(/\D/g, '').slice(0, 4)
 
+    
+
     if (digits.length <= 2) {
         return digits
     }
+
+     
+
+
 
     return digits.slice(0, 2) + '/' + digits.slice(2)
 }
@@ -184,13 +190,14 @@ function bindFormat(inputId, formatFunction) {
     })
 }
 
-function sendOrder(event) {
+async function sendOrder(event) {
     event.preventDefault()
 
-    const lines = getOrderLines()
+    const submitButton = document.getElementById('order-submit')
+    const message = document.getElementById('order-message')
 
     const items = []
-    for (const line of lines) {
+    for (const line of getOrderLines()) {
         items.push({ product_id: line.product.id, quantity: line.quantity })
     }
 
@@ -201,12 +208,31 @@ function sendOrder(event) {
         items: items,
     }
 
-    const total = getTotal(lines)
+    message.textContent = ''
+    submitButton.disabled = true
 
-    clearCart()
-    updateHeaderCartCount()
+    try {
+        const response = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(order),
+        })
 
-    showSuccess(order.customer_name, total)
+        if (!response.ok) {
+            throw new Error('Сервер вернул ошибку ' + response.status)
+        }
+
+        const result = await response.json()
+
+        clearCart()
+        updateHeaderCartCount()
+        showSuccess(order.customer_name, result.order_id, result.total)
+    } catch (error) {
+        message.textContent = 'Не удалось оформить заказ. Обновите страницу и попробуйте ещё раз.'
+        console.error(error)
+    } finally {
+        submitButton.disabled = false
+    }
 }
 
 async function initOrderPage() {

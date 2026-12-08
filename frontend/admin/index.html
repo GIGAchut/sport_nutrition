@@ -14,6 +14,7 @@
         <nav class="nav">
             <a href="/admin/" class="nav-link">Каталог</a>
             <a href="/index.html" class="nav-link">На сайт</a>
+            <a href="/admin/orders.html" class="nav-link">Заказы</a>            
         </nav>
     </header>
 
@@ -28,6 +29,38 @@
     <footer class="footer">
         <p>2026 AKSENOV. Все права защищены.</p>
     </footer>
+
+    <dialog id="product-dialog" class="admin-dialog">
+        <form id="product-form" class="admin-form">
+            <h3>Новый товар</h3>
+
+            <label for="new-name">Название *</label>
+            <input id="new-name" name="name" type="text" required maxlength="60">
+
+            <label for="new-description">Описание *</label>
+            <textarea id="new-description" name="description" required maxlength="300" rows="4"></textarea>
+
+            <label for="new-price">Цена, ₽ *</label>
+            <input id="new-price" name="price" type="number" required min="1" max="100000" step="1">
+
+            <label for="new-image">Фото</label>
+            <input id="new-image" name="image" type="file" required accept="image/png, image/jpeg, image/webp">
+
+            <p id="form-message" class="admin-error"></p>
+
+            <div class="admin-form-buttons">
+                <button type="button" id="cancel-button" class="admin-button">Отмена</button>
+                <button type="submit" id="submit-button" class="admin-button">Добавить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- <dialog id="confirm-dialog" class="confirm-dialog">
+        <p id="confirm-message" class="confirm-message">
+            Вы действительно хотите удалить товар?
+        </p>
+    </dialog> -->
+
 
     <script type="module" src="/js/admin.js"></script>
 </body>

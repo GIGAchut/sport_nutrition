@@ -51,7 +51,7 @@
                         <div class="order-column">
                             <label for="card-expiry">Срок</label>
                             <input id="card-expiry" type="text" required inputmode="numeric" maxlength="5"
-                                   placeholder="ММ/ГГ" pattern="(0[1-9]|1[0-2])/\d{2}"
+                                   placeholder="ММ/ГГ" pattern="(0[1-9]|1[0-2])/(2[6-9]|[3-9][0-9])"
                                    title="Формат: ММ/ГГ" autocomplete="off">
                         </div>
                         <div class="order-column">
@@ -62,7 +62,8 @@
                     </div>
                 </div>
 
-                <button type="submit" class="order-button">Оформить заказ</button>
+                <button id="order-submit" type="submit" class="order-button">Оформить заказ</button>
+                <p id="order-message" class="order-error"></p>
             </form>
         </div>
 

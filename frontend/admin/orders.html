@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKSENOV | Заказы</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components/admin.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">AKSENOV ADMIN</div>
+        <nav class="nav">
+            <a href="/admin/" class="nav-link">Каталог</a>
+            <a href="/admin/orders.html" class="nav-link">Заказы</a>
+            <a href="/index.html" class="nav-link">На сайт</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h2 class="section-title">ЗАКАЗЫ</h2>
+
+        <p id="orders-empty" class="admin-info" hidden>Заказов пока нет.</p>
+
+        <div id="orders-table" class="table-wrap" hidden>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th class="col-id">№</th>
+                        <th class="col-date">Дата и время</th>
+                        <th class="col-name">Покупатель</th>
+                        <th class="col-phone">Телефон</th>
+                        <th class="col-address">Адрес</th>
+                        <th class="col-items">Состав заказа</th>
+                        <th class="col-total">Сумма</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+            </table>
+        </div>
+
+        <p id="orders-message" class="admin-error"></p>
+    </main>
+
+    <footer class="footer">
+        <p>2026 AKSENOV. Все права защищены.</p>
+    </footer>
+
+    <script type="module" src="/js/orders.js"></script>
+</body>
+</html>

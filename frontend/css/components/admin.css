@@ -1,3 +1,7 @@
+.product-card {
+    position: relative;
+}
+
 .admin-status {
     margin-bottom: 10px;
     font-size: 0.8rem;
@@ -13,6 +17,30 @@
 .product-card.is-hidden .product-name,
 .product-card.is-hidden .product-description {
     opacity: 0.4;
+}
+
+.delete-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.add-card {
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    border: 1px dashed var(--chrome-dark);
+    font-size: 4rem;
+    color: var(--chrome-mid);
+    cursor: pointer;
 }
 
 .admin-button {
@@ -33,4 +61,150 @@
 .admin-error {
     margin-top: 20px;
     color: #ff6b6b;
+}
+
+.admin-dialog {
+    margin: auto;   
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    background: #111;
+    color: var(--text-color);
+    border: 1px solid var(--chrome-dark);
+}
+
+.admin-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-form h3 {
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    color: var(--chrome-light);
+}
+
+.admin-form label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--chrome-mid);
+}
+
+.admin-form input,
+.admin-form textarea {
+    padding: 12px;
+    background: #0a0a0a;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: 'Arial', sans-serif;
+}
+
+.admin-form textarea {
+    resize: vertical;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+    outline: none;
+    border-color: var(--chrome-light);
+}
+
+.admin-form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    /* Ширина колонок берётся из заголовков и не зависит от длины текста */
+    table-layout: fixed;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-color);
+    overflow-wrap: anywhere;
+}
+
+.admin-table th {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--chrome-mid);
+}
+
+.admin-table td {
+    font-family: 'Arial', sans-serif;
+}
+
+.col-id {
+    width: 60px;
+}
+
+.col-date {
+    width: 170px;
+}
+
+.col-name {
+    width: 170px;
+}
+
+.col-phone {
+    width: 160px;
+}
+
+.col-items {
+    width: 320px;
+}
+
+.col-total {
+    width: 120px;
+}
+
+.col-date,
+.col-phone,
+.col-total {
+    white-space: nowrap;
+}
+
+.col-total {
+    font-weight: bold;
+    color: var(--chrome-light);
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 4px 0;
+}
+
+.order-line + .order-line {
+    border-top: 1px solid #222;
+}
+
+.order-line-qty {
+    white-space: nowrap;
+    font-weight: bold;
+    color: var(--chrome-light);
+}
+
+.admin-info {
+    color: var(--chrome-mid);
 }

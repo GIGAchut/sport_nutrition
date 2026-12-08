@@ -17,6 +17,7 @@
     font-weight: 900;
     text-transform: uppercase;
     color: var(--chrome-light);
+    overflow-wrap: anywhere;
 }
 
 .order-price {
@@ -98,4 +99,9 @@
 
 .order-link {
     color: var(--chrome-light);
+}
+
+.order-error {
+    grid-column: 1 / -1;
+    color: #ff6b6b;
 }

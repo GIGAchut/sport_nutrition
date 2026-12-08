@@ -191,5 +191,5 @@ def get_all_orders():
         order_data["items"] = [dict(item) for item in items]
         result.append(order_data)
 
-    connection.close()
+    connection.close()  
     return result

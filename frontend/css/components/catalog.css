@@ -39,6 +39,7 @@
     text-transform: uppercase;
     margin-bottom: 10px;
     color: var(--chrome-light);
+    overflow-wrap: anywhere;    
 }
 
 .product-description {
@@ -48,6 +49,7 @@
     flex-grow: 1;
     font-family: 'Arial', sans-serif;
     font-weight: normal;
+    overflow-wrap: anywhere;
 }
 
 .product-footer {
