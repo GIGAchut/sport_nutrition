@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import database
+import action_log
 
 database.init_db()
 
@@ -44,11 +45,18 @@ def get_admin_products():
 
 @app.put("/api/admin/products/{product_id}/visibility")
 def update_visibility(product_id: int, data: VisibilityUpdate):
+    product = database.get_product(product_id)
     found = database.set_product_visibility(product_id, data.is_visible)
 
     if not found:
         raise HTTPException(status_code=404, detail="Товар не найден")
 
+    state = "показан" if data.is_visible else "скрыт"
+    product_name = product["name"] if product is not None else "Без названия"
+    action_log.log_action(
+        f'Товар "{product_name}" (id: {product_id}) {state}',
+        "admin",
+    )
     return {"id": product_id, "is_visible": data.is_visible}
 
 
@@ -95,16 +103,25 @@ def create_product(
         image_path = save_image(image)
 
     product_id = database.add_product(name, description, price, image_path)
+    action_log.log_action(
+        f'Добавлен товар "{name}" (id: {product_id})',
+        "admin",
+    )
     return {"id": product_id}
-
 
 @app.delete("/api/admin/products/{product_id}")
 def delete_product(product_id: int):
+    product = database.get_product(product_id)
     found = database.delete_product(product_id)
 
     if not found:
         raise HTTPException(status_code=404, detail="Товар не найден")
 
+    product_name = product["name"] if product is not None else "Без названия"
+    action_log.log_action(
+        f'Удалён товар "{product_name}" (id: {product_id})',
+        "admin",
+    )
     return {"id": product_id}
 
 @app.post("/api/orders")
@@ -120,12 +137,21 @@ def create_order(order: OrderCreate):
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
+    action_log.log_action(
+        f"Оформлен заказ (id: {order_id}) на сумму {total} ₽",
+        "пользователь",
+    )
     return {"order_id": order_id, "total": total}
 
 
 @app.get("/api/admin/orders")
 def get_admin_orders():
     return database.get_all_orders()
+
+
+@app.get("/api/admin/actions")
+def get_admin_actions():
+    return action_log.get_actions()
 
 FRONTEND_DIR = Path(__file__).parent.parent / "frontend"
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

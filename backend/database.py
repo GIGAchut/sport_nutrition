@@ -99,6 +99,17 @@ def get_all_products():
     return [dict(row) for row in rows]
 
 
+def get_product(product_id):
+    """Возвращает товар по идентификатору"""
+    connection = get_connection()
+    row = connection.execute(
+        "SELECT * FROM products WHERE id = ?",
+        (product_id,),
+    ).fetchone()
+    connection.close()
+    return dict(row) if row is not None else None
+
+
 def set_product_visibility(product_id, is_visible):
     """Скрывает или показывает товар"""
     connection = get_connection()
